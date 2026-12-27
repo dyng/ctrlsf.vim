@@ -17,7 +17,7 @@ let s:current_query = ''
 "
 " Basic process: query, parse, render and display.
 "
-func! s:ExecSearch(args, override = v:false) abort
+func! s:ExecSearch(args, override) abort
     " reset all states
 
     call s:Reset(a:override)
@@ -154,7 +154,7 @@ func! ctrlsf#Search(args, ...) abort
                 \ s:InitViewMode() :
                 \ a:1
 
-    call s:ExecSearch(s:current_query)
+    call s:ExecSearch(s:current_query, v:false)
 endf
 
 " InitViewMode()

@@ -426,7 +426,11 @@ func! ctrlsf#win#BackupAllWinSize()
     if !exists("t:ctrlsf_winrestcmd")
         let t:ctrlsf_winrestcmd = []
     endif
-    call add(t:ctrlsf_winrestcmd, join(s:BuildResizeCmd(winlayout(), 0, 0), '|'))
+    if exists('*winlayout')
+        call add(t:ctrlsf_winrestcmd, join(s:BuildResizeCmd(winlayout(), 0, 0), '|'))
+    else
+        call add(t:ctrlsf_winrestcmd, winrestcmd())
+    endif
 endf
 
 func! s:BuildResizeCmd(layout, resize, vresize) abort
