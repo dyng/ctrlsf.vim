@@ -336,10 +336,11 @@ endfunction
 
 " ParseOptions()
 "
-func! ctrlsf#opt#ParseOptions(options_str, override = v:false) abort
+func! ctrlsf#opt#ParseOptions(options_str, ...) abort
+    let override = get(a:000, 0, v:false)
     let opts = s:ParseOptions(a:options_str)
 
-    if a:override
+    if override
         call extend(s:options, opts, 'force')
     else
         let s:options = opts
